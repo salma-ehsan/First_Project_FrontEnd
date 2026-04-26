@@ -1,0 +1,350 @@
+
+/* ================= ROOT ================= */
+:root{
+    --bg:#0b0a1a;
+    --card:#171430;
+    --primary:#7c3aed;
+    --accent:#a855f7;
+    --text:#e6e6e6;
+}
+
+/* ================= BASE ================= */
+html{
+    font-size: 20px;
+    scroll-behavior: smooth;
+}
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    direction: rtl;
+
+    padding-top: 80px;
+    -webkit-text-size-adjust:100%;
+}
+
+/* النصوص */
+p, h1, h2, h3, span, a{
+    color: var(--text);
+}
+
+/* ================= NAV ================= */
+nav{
+    background: rgba(18,15,42,0.95);
+    padding: 15px 30px;
+    position: fixed;
+    width: 100%;
+    top:0;
+    z-index:1000;
+    backdrop-filter: blur(8px);
+
+    animation: fadeDown 0.6s ease;
+}
+
+.home{
+    color: var(--accent);
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ================= HERO ================= */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:url("https://images.unsplash.com/photo-1555066931-4365d14bab8c") center/cover no-repeat;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(10,8,25,0.9);
+}
+
+.overlay{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    padding:20px;
+
+    animation: fadeUp 1s ease;
+}
+
+.hero h1{
+    font-size:2.5rem;
+    color:var(--accent);
+}
+
+.intro{
+    font-size:1.2rem;
+    line-height:2.2;
+    margin:15px 0;
+}
+
+/* ================= BUTTONS (NAV + HOME) ================= */
+.buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.buttons a{
+    margin:10px;
+    padding:14px 22px;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-size:1rem;
+
+    transition:0.25s ease;
+
+    box-shadow: 0 0 4px rgba(168,85,247,0.15);
+}
+
+.buttons a:hover{
+    transform:scale(1.05);
+    background:var(--accent);
+    box-shadow: 0 0 8px rgba(168,85,247,0.35);
+}
+
+/* ================= START BUTTON ================= */
+.start-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:16px 28px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:white;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:1rem;
+    font-weight:bold;
+
+    transition:0.25s ease;
+
+    animation: pulse 2s infinite;
+
+    box-shadow: 0 0 5px rgba(168,85,247,0.25);
+}
+
+.start-btn:hover{
+    transform:scale(1.06);
+    box-shadow: 0 0 10px rgba(168,85,247,0.45);
+}
+
+/* ================= PAGE ================= */
+.page{
+    padding:90px 20px;
+    max-width:900px;
+    margin:auto;
+    text-align:right;
+
+    animation: fadeUp 0.8s ease;
+}
+
+h1{
+    font-size:2rem;
+    color:var(--accent);
+}
+
+h2{
+    font-size:1.5rem;
+    color:var(--primary);
+}
+
+.text{
+    font-size:1.2rem;
+    line-height:2.3;
+}
+
+/* ================= QUIZ ================= */
+.quiz{
+    background:var(--card);
+    margin:25px auto;
+    padding:20px;
+    max-width:700px;
+    border-radius:15px;
+
+    animation: fadeUp 0.8s ease;
+}
+
+.quiz p{
+    font-size:1.2rem;
+}
+
+/* 🔥 BIG ANSWER BUTTONS */
+button{
+    padding:16px 18px;
+    margin:8px 0;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:1.1rem;
+    width:100%;
+    cursor:pointer;
+
+    transition:0.25s ease;
+
+    box-shadow: 0 0 4px rgba(168,85,247,0.15);
+}
+
+button:hover{
+    transform:scale(1.04);
+    background:var(--accent);
+    box-shadow: 0 0 10px rgba(168,85,247,0.35);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pulse{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.03); }
+    100%{ transform:scale(1); }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width:768px){
+
+    html{
+        font-size: 26px;
+    }
+
+    .hero h1{
+        font-size:2.2rem;
+    }
+
+    .intro{
+        font-size:1.4rem;
+        line-height:2.4;
+    }
+
+    .text{
+        font-size:1.3rem;
+    }
+
+    .buttons{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .buttons a{
+        width:90%;
+        font-size:1.1rem;
+        padding:16px;
+    }
+}
+
+
+
+.quiz{
+    background:#171430;
+    margin:25px auto;
+    padding:20px;
+    max-width:700px;
+    border-radius:15px;
+    animation: fadeUp 0.8s ease;
+}
+
+.quiz p{
+    font-size:1.2rem;
+}
+
+/* buttons */
+button{
+    padding:16px;
+    margin:8px 0;
+    background:#7c3aed;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:1.1rem;
+    width:100%;
+    cursor:pointer;
+    transition:0.25s ease;
+}
+
+button:hover{
+    background:#a855f7;
+    transform:scale(1.03);
+}
+
+/* correct / wrong */
+.correct{
+    background:#16a34a !important;
+    box-shadow:0 0 10px rgba(22,163,74,0.5) !important;
+}
+
+.wrong{
+    background:#dc2626 !important;
+    box-shadow:0 0 10px rgba(220,38,38,0.5) !important;
+}
+
+/* animation */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+.result-box{
+    display:none;
+    margin:20px auto;
+    padding:20px;
+    max-width:600px;
+    text-align:center;
+    background:#171430;
+    border-radius:15px;
+    font-size:1.3rem;
+    color:white;
+    animation: fadeUp 0.5s ease;
+    box-shadow:0 0 15px rgba(168,85,247,0.4);
+}
+
+.result-box.show{
+    display:block;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}

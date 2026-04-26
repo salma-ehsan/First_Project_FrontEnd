@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Python Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a class="home" href="index.html">Home</a>
+</nav>
+
+<h1>Python Quiz</h1>
+
+<div class="quiz">
+<p>1. print(2+3) = ؟</p>
+<button onclick="check(this,true)">5</button>
+<button onclick="check(this,false)">23</button>
+<button onclick="check(this,false)">Error</button>
+</div>
+
+<div class="quiz">
+<p>2. Python تستخدم في؟</p>
+<button onclick="check(this,true)">AI</button>
+<button onclick="check(this,false)">Cooking</button>
+<button onclick="check(this,false)">Music</button>
+</div>
+
+<div class="quiz">
+<p>3. علامة التعليق؟</p>
+<button onclick="check(this,true)">#</button>
+<button onclick="check(this,false)">//</button>
+<button onclick="check(this,false)">&lt;!--&gt; </button>
+</div>
+
+<div class="quiz">
+<p>4. Python سهلة؟</p>
+<button onclick="check(this,true)">نعم</button>
+<button onclick="check(this,false)">لا</button>
+<button onclick="check(this,false)">مستحيل</button>
+</div>
+
+<div class="quiz">
+<p>5. Python لغة؟</p>
+<button onclick="check(this,true)">High level</button>
+<button onclick="check(this,false)">Low hardware</button>
+<button onclick="check(this,false)">Virus</button>
+</div>
+
+<button onclick="showResult()">Show Result</button>
+
+<script src="script.js"></script>
+</body>
+</html>
